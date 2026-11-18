@@ -222,7 +222,7 @@ def test_order_from_data_raises_error_for_unknown_status():
     }
 
     with pytest.raises(ValueError):
-        order = order_from_data(data)
+        order_from_data(data)
 
 
 def test_order_from_data_raises_error_for_unknown_type():
@@ -234,6 +234,6 @@ def test_order_from_data_raises_error_for_unknown_type():
         "surcharge": "150.50",
     }
     with pytest.raises(ValueError):
-        order = order_from_data(data)
+        order_from_data(data)
 
 
