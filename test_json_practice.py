@@ -222,7 +222,7 @@ def test_order_from_data_raises_error_for_unknown_status():
     }
 
     with pytest.raises(ValueError):
-        order = order_from_data(data)
+        order_from_data(data)
 
 
 def test_order_from_data_raises_error_for_unknown_type():
@@ -233,7 +233,5 @@ def test_order_from_data_raises_error_for_unknown_type():
         "type": "Неизвестный",
         "surcharge": "150.50",
     }
-    with pytest.raises(ValueError):
-        order = order_from_data(data)
-
-
+    with pytest.raises(ValueError, match="Неизвестный тип заказа"):
+        order_from_data(data)
